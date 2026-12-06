@@ -37,7 +37,28 @@ Measured with the composer, no label got wider in pixels or in cells
 selector and button rows keep every stock pad column.  `checkbuild.py` and
 all 14 tests pass; `test_paths` now expects `Command`.  SHA-256
 `0803259DCD28B40DBDDB62BFFF04210E2EAAA63BCD8E16156FB0AB7CA355AD96`.
-Not yet seen in play.
+
+Seen in BlastEm the same day.  The Windows build reproduces that SHA-256,
+so Wine and Windows assemble alike.  The run booted the save in
+`blastem/ps4en_compose/save.sram` (slot 1, Krup) under a separate profile:
+a copy of the ROM named `ps4cur.bin`, so the real saves stay untouched.  Clean in play: the title menu;
+the field menu; `Item` with `Use`/`Look`/`Discard` and `To?`; `Who?` for
+Tech and Equip; `Tech` over Rudy's list; `Status`/`Order` with `Whose?` and
+`Order`; the System menu with its `System` caption, both `Fast 1-5 Slow`
+windows and the `Buttons` grid; battle `Command`/`Macro`/`Run` with
+Command's lead; `Attack` in the Macro preview; and the vehicle
+`Attack`/`Option`/`Run`.  Not seen: `Defense` (it needs a macro with a
+defend), the field `Skill` caption (no one in that save knows a field
+skill), and `No Data` (every slot was full).
+
+Harness notes from that run.  Krup has no random encounters, and its
+`Battle_EnemyFormationIndexes` entry is `$FF`, so forcing
+`FieldRoutine_Battle` there indexes garbage and hangs.  Writing
+`Game_Mode_Index` straight to `$10` hangs as well.  What works: write an
+`Event_Battle_Index` byte (`$01` is Iglanova), set `Game_Mode_Routine` to
+`$14`, and add `Vehicle_Index` = 1 for the vehicle menu.  The 2026-09
+`work/pd-slot7.state` reaches the command menus under this build but hangs
+in the enemy phase; its RAM is stale.
 
 ## Nested-status restore and final chrome corrections (2026-09-15)
 
