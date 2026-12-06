@@ -1456,9 +1456,9 @@ VWFMenu_DrawString_Clear:
 	dbf	d0, VWFMenu_DrawString_Clear
 
 	moveq	#0, d3			; pixel cursor
-	cmpa.l	#loc_27E6E8+1, a0	; COMMAND follows its cursor with no space
+	cmpa.l	#loc_27E6E8+1, a0	; Command follows its cursor with no space
 	bne.s	VWFMenu_DrawString_NoCommandLead
-	moveq	#2, d3			; centre its 38 pixels in the five-cell field
+	moveq	#2, d3			; its 37 pixels sit a pixel right of centre in the five-cell field
 VWFMenu_DrawString_NoCommandLead:
 	if vwf_menu_chrome=1
 	bsr.w	VWFMenu_GlueBegin	; may seed cell 0 and return its used pixels in d3

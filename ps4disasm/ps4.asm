@@ -309655,13 +309655,13 @@ loc_27E6E8:
 	; `lea 9(a0),a0` and entry 2 with `addq.w #8,a0`, so the entries are
 	; NINE and EIGHT bytes - cursor tile, a space, the label, $FF.  Six
 	; letters is the ceiling for the first, five for the second; the
-	; leading space keeps the shorter labels off the cursor box.  COMMAND is
-	; 38 px and fits the five cells (40 px) to the frame only when it starts
+	; leading space keeps the shorter labels off the cursor box.  Command is
+	; 37 px and fits the five cells (40 px) to the frame only when it starts
 	; directly after the cursor tile; omitting that space also keeps this entry
 	; at the required nine bytes.
-	dc.b	$67, "COMMAND", $FF
-	dc.b	$67, " MACRO", $FF
-	dc.b	$67, " RUN", $FF
+	dc.b	$67, "Command", $FF
+	dc.b	$67, " Macro", $FF
+	dc.b	$67, " Run", $FF
 
 	even
 
@@ -309672,7 +309672,7 @@ loc_27E6FC:
 	even
 
 loc_27E70E:
-	dc.b	"DEFENSE"
+	dc.b	"Defense"
 	dc.b	$FF
 
 	even
@@ -309705,7 +309705,7 @@ loc_27E74A:
 	even
 
 loc_27E756:
-	dc.b	"ATTACK"
+	dc.b	"Attack"
 	dc.b	$FF
 
 	even
@@ -309714,9 +309714,9 @@ loc_27E75E:
 	; Composed (VWFMENU_FLOW_HI): seven bytes per entry, stepped with
 	; addq.w #7.  Five cells from column 3 of the 9-wide vehicle window;
 	; ATTACK and OPTION compose to four.
-	dc.b	"ATTACK", $FF
-	dc.b	"OPTION", $FF
-	dc.b	"RUN", $FF
+	dc.b	"Attack", $FF
+	dc.b	"Option", $FF
+	dc.b	"Run", $FF
 
 	even
 
@@ -334660,17 +334660,33 @@ Skill_Recover2:
 	include	"general/tables/wincharset.asm"
 
 WinTiles_StartString:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Start"
+	else
 	dc.b	$67, " START"
+	endif
 	dc.b	$FE
 
 	even
 
 WinTiles_ContStartEraseString:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Continue"
+	else
 	dc.b	$67, " CONTINUE"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Start"
+	else
 	dc.b	$67, " START"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Erase Data"
+	else
 	dc.b	$67, " ERASE DATA"
+	endif
 	dc.b	$FB, $FE
 
 	even
@@ -334688,7 +334704,11 @@ loc_2A9F0C:
 	even
 
 loc_2A9F0E:
+	if vwf_menu_chrome=1
+	dc.b	"No Data"
+	else
 	dc.b	"NO DATA"
+	endif
 	dc.b	$FE
 
 	even
@@ -334751,37 +334771,93 @@ GakiChanString:
 	include	"general/tables/wincharset.asm"
 
 WinTiles_MainOptions:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Item"
+	else
 	dc.b	$67, " ITEM"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Tech"
+	else
 	dc.b	$67, " TECH"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Skill"
+	else
 	dc.b	$67, " SKILL"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Equip"
+	else
 	dc.b	$67, " EQUIP"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Status"
+	else
 	dc.b	$67, " STATUS"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Talk"
+	else
 	dc.b	$67, " TALK"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Macro"
+	else
 	dc.b	$67, " MACRO"
+	endif
 	dc.b	$FE
 
 	even
 
 WinTiles_MainOptionsAlone:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Item"
+	else
 	dc.b	$67, " ITEM"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Tech"
+	else
 	dc.b	$67, " TECH"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Skill"
+	else
 	dc.b	$67, " SKILL"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Equip"
+	else
 	dc.b	$67, " EQUIP"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Status"
+	else
 	dc.b	$67, " STATUS"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Mumble"
+	else
 	dc.b	$67, " MUMBLE"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Macro"
+	else
 	dc.b	$67, " MACRO"
+	endif
 	dc.b	$FE
 
 	even
@@ -334832,7 +334908,11 @@ PoisonedString:
 	even
 
 loc_2AA02E:
+	if vwf_menu_chrome=1
+	dc.b	"Who?"
+	else
 	dc.b	"WHO?"
+	endif
 	dc.b	$FE
 
 	even
@@ -334888,7 +334968,11 @@ loc_2AA098:
 	even
 
 loc_2AA0B2:
+	if vwf_menu_chrome=1
+	dc.b	"Equip"
+	else
 	dc.b	"EQUIP"
+	endif
 	dc.b	$FE
 
 	even
@@ -334900,14 +334984,18 @@ loc_2AA0B8:
 	even
 
 WinTiles_TalkString:
+	if vwf_menu_chrome=1
+	dc.b	"Talk"
+	else
 	dc.b	"TALK"
+	endif
 	dc.b	$FE
 
 	even
 
 	if vwf_menu_chrome=1
 WinTiles_MumblString:
-	dc.b	"MUMBLE"
+	dc.b	"Mumble"
 	else
 WinTiles_MumblString:
 	dc.b	"MUMBL"
@@ -334923,7 +335011,11 @@ loc_2AA0C6:
 	even
 
 WinTiles_ItemString:
+	if vwf_menu_chrome=1
+	dc.b	"Item"
+	else
 	dc.b	"ITEM"
+	endif
 	dc.b	$FE
 
 	even
@@ -334938,11 +335030,11 @@ WinTiles_ThreeOptions:
 
 WinTiles_ItemAction:
 	if vwf_menu_chrome=1
-	dc.b	"USE"
+	dc.b	"Use"
 	dc.b	$FB, $FB
-	dc.b	"LOOK"
+	dc.b	"Look"
 	dc.b	$FB, $FB
-	dc.b	"DISCARD"
+	dc.b	"Discard"
 	dc.b	$FE
 	else
 	dc.b	"USE"
@@ -334976,9 +335068,17 @@ WinTiles_IsUsedString:
 	even
 
 loc_2AA126:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Yes"
+	else
 	dc.b	$67, " YES"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " No"
+	else
 	dc.b	$67, " NO"
+	endif
 	dc.b	$FE
 
 	even
@@ -335078,7 +335178,11 @@ loc_2AA2C8:
 	even
 
 WinTiles_MACROString:
+	if vwf_menu_chrome=1
+	dc.b	"Macro"
+	else
 	dc.b	"MACRO"
+	endif
 	dc.b	$FE
 
 	even
@@ -335179,9 +335283,17 @@ loc_2AA38E:
 	even
 
 loc_2AA3B4:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Status"
+	else
 	dc.b	$67, " STATUS"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Order"
+	else
 	dc.b	$67, " ORDER"
+	endif
 	dc.b	$FF
 
 	even
@@ -335261,13 +335373,21 @@ loc_2AA42C:
 	even
 
 loc_2AA42E:
+	if vwf_menu_chrome=1
+	dc.b	"Whose?"
+	else
 	dc.b	"WHOSE?"
+	endif
 	dc.b	$FE
 
 	even
 
 WinTiles_OrderString:
+	if vwf_menu_chrome=1
+	dc.b	"Order"
+	else
 	dc.b	"ORDER"
+	endif
 	dc.b	$FE
 
 	even
@@ -335279,25 +335399,41 @@ loc_2AA43C:
 	even
 
 loc_2AA446:
+	if vwf_menu_chrome=1
+	dc.b	"Combat"
+	else
 	dc.b	"COMBAT"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA450:
+	if vwf_menu_chrome=1
+	dc.b	"Field"
+	else
 	dc.b	"FIELD"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA45A:
+	if vwf_menu_chrome=1
+	dc.b	"Combat"
+	else
 	dc.b	"COMBAT"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA464:
+	if vwf_menu_chrome=1
+	dc.b	"Field"
+	else
 	dc.b	"FIELD"
+	endif
 	dc.b	$FE
 
 	even
@@ -335311,23 +335447,39 @@ loc_2AA470:
 	even
 
 SystemTileData:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Save"
+	else
 	dc.b	$67, " SAVE"
-	dc.b	$FB, $FB
-	dc.b	$67, " MESSAGE"
+	endif
 	dc.b	$FB, $FB
 	if vwf_menu_chrome=1
-	dc.b	$67, " BATTLE SPEED"
+	dc.b	$67, " Message"
+	else
+	dc.b	$67, " MESSAGE"
+	endif
+	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Battle Speed"
 	else
 	dc.b	$67, " BTL SPD"
 	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Buttons"
+	else
 	dc.b	$67, " BUTTONS"
+	endif
 	dc.b	$FF
 
 	even
 
 SYSTileData:
+	if vwf_menu_chrome=1
+	dc.b	"Sys"
+	else
 	dc.b	"SYS"
+	endif
 	dc.b	$FF
 
 	even
@@ -335375,9 +335527,17 @@ loc_2AA4DC:
 	even
 
 loc_2AA500:
+	if vwf_menu_chrome=1
+	dc.b	$67, " Yes"
+	else
 	dc.b	$67, " YES"
+	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " No"
+	else
 	dc.b	$67, " NO"
+	endif
 	dc.b	$FE
 
 	even
@@ -335398,7 +335558,7 @@ loc_2AA522:
 
 loc_2AA53E:
 	if vwf_menu_chrome=1
-	dc.b	"FAST  1  2  3  4  5  SLOW"
+	dc.b	"Fast  1  2  3  4  5  Slow"
 	else
 	dc.b	"FST 1 2 3 4 5 SLW"
 	endif
@@ -335424,17 +335584,17 @@ loc_2AA58A:
 	if vwf_menu_chrome=1
 	dc.b	"     A     B     C"
 	dc.b	$FB, $FB
-	dc.b	$67, " CAMP    CANCEL   SPEAK"
+	dc.b	$67, " Camp    Cancel   Speak"
 	dc.b	$FB, $FB
-	dc.b	$67, " SPEAK   CANCEL   CAMP"
+	dc.b	$67, " Speak   Cancel   Camp"
 	dc.b	$FB, $FB
-	dc.b	$67, " CAMP    SPEAK   CANCEL"
+	dc.b	$67, " Camp    Speak   Cancel"
 	dc.b	$FB, $FB
-	dc.b	$67, " CANCEL   SPEAK   CAMP"
+	dc.b	$67, " Cancel   Speak   Camp"
 	dc.b	$FB, $FB
-	dc.b	$67, " CANCEL   CAMP    SPEAK"
+	dc.b	$67, " Cancel   Camp    Speak"
 	dc.b	$FB, $FB
-	dc.b	$67, " SPEAK   CAMP    CANCEL"
+	dc.b	$67, " Speak   Camp    Cancel"
 	dc.b	$FF
 	else
 	dc.b	"     A    B    C"
@@ -335456,7 +335616,11 @@ loc_2AA58A:
 	even
 
 loc_2AA618:
+	if vwf_menu_chrome=1
+	dc.b	"Buttons"
+	else
 	dc.b	"BUTTONS"
+	endif
 	dc.b	$FE
 
 	even
@@ -335676,42 +335840,62 @@ loc_2AA7FC:
 
 loc_2AA81E:
 	if vwf_menu_chrome=1
-	dc.b	$67, " DISCARD"
+	dc.b	$67, " Discard"
 	else
 	dc.b	$67, " DSC"
 	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Use"
+	else
 	dc.b	$67, " USE"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA82C:
 	if vwf_menu_chrome=1
-	dc.b	$67, " RETURN"
+	dc.b	$67, " Return"
 	else
 	dc.b	$67, " RET"
 	endif
 	dc.b	$FB, $FB
+	if vwf_menu_chrome=1
+	dc.b	$67, " Use"
+	else
 	dc.b	$67, " USE"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA83A:
+	if vwf_menu_chrome=1
+	dc.b	"Who?"
+	else
 	dc.b	"WHO?"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA840:
+	if vwf_menu_chrome=1
+	dc.b	"Tech"
+	else
 	dc.b	"TECH"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA846:
+	if vwf_menu_chrome=1
+	dc.b	"To?"
+	else
 	dc.b	"TO?"
+	endif
 	dc.b	$FE
 
 	even
@@ -335739,7 +335923,11 @@ loc_2AA876:
 	even
 
 loc_2AA892:
+	if vwf_menu_chrome=1
+	dc.b	"To?"
+	else
 	dc.b	"TO?"
+	endif
 	dc.b	$FE
 
 	even
@@ -335849,19 +336037,31 @@ WinTiles_NoEffectHumanStr:
 	even
 
 loc_2AA9F6:
+	if vwf_menu_chrome=1
+	dc.b	"Who?"
+	else
 	dc.b	"WHO?"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AA9FC:
+	if vwf_menu_chrome=1
+	dc.b	"Skill"
+	else
 	dc.b	"SKILL"
+	endif
 	dc.b	$FE
 
 	even
 
 loc_2AAA02:
+	if vwf_menu_chrome=1
+	dc.b	"To?"
+	else
 	dc.b	"TO?"
+	endif
 	dc.b	$FE
 
 	even
@@ -337854,7 +338054,11 @@ loc_2AE1AE:
 	even
 
 loc_2AE1BC:
+	if vwf_menu_chrome=1
+	dc.b	"Can Equip"		; caption of the who-can-equip list (script 01:002)
+	else
 	dc.b	"CAN EQUIP"		; caption of the who-can-equip list (script 01:002)
+	endif
 	dc.b	$FE
 
 	even

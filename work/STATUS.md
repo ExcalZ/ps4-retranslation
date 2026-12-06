@@ -1,6 +1,39 @@
 # PS4 Translation — Current Handoff
 
-Updated: 2026-09-18
+Updated: 2026-12-06
+
+## 2026-12-06: menu labels in Title Case
+
+Every label the menu VWF composes is now mixed case: the field menu
+(`Item`, `Tech`, `Skill`, `Equip`, `Status`, `Talk`/`Mumble`, `Macro`),
+every frame caption (`Who?`, `Whose?`, `To?`, `Can Equip`, `Order`,
+`Combat`/`Field`, `Sys`, `Buttons`), the choices (`Use`/`Look`/`Discard`,
+`Discard`/`Return`/`Use`, `Yes`/`No`, `Status`/`Order`), the SYS menu
+(`Save`, `Message`, `Battle Speed`, `Buttons`, `Fast`/`Slow`,
+`Camp`/`Cancel`/`Speak`), the title menu (`Continue`, `Start`,
+`Erase Data`, `No Data`), and the battle menus (`Command`/`Macro`/`Run`,
+`Attack`, `Defense`, vehicle `Attack`/`Option`/`Run`).  This reverses the
+2026-09-16 note that kept frame captions in capitals.  Shop `Buy`/`Sell`
+was already mixed case; `script_translated.json` 01:001/01:002 now record
+both as they ship.
+
+Left in capitals on purpose: the status tags (`DYING`, `PARA`/`POIS`,
+`PARALYZED`/`POISONED`), abbreviations (`HP`, `TP`, `LV`, `MST`, `EXP`),
+the macro prompts (`A-MACRO will be set.`), the `UP!`/`DOWN!` battle
+messages, and the debug, map-overlay and sound-test screens.
+
+Every replacement keeps its byte length, so no address moves: against
+v1.06 the ROM differs only in the letters and the header checksum.  Strings
+in chrome-table ranges are wrapped in `if vwf_menu_chrome=1` with the
+capitals kept in the `else`; the battle flow range composes in both
+builds, so those lines changed outright, and they (with the checksum) are
+the only bytes that differ in the `vwf_menu_chrome=0` build.
+Measured with the composer, no label got wider in pixels or in cells
+(`Command` 37 px against 38, still given its 2-px lead), and the speed
+selector and button rows keep every stock pad column.  `checkbuild.py` and
+all 14 tests pass; `test_paths` now expects `Command`.  SHA-256
+`8064284AAAEF8EDDC58316FE742BB2361BB63FF8764EB7FFDFC18DF05CC6E5A5`.
+Not yet seen in play.
 
 ## Nested-status restore and final chrome corrections (2026-09-15)
 

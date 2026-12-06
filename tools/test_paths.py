@@ -478,14 +478,15 @@ if CHROME:
           ("ok  " if good else "FAIL"))
 
     command = string_at("loc_27E6E8")[1:]
-    good = text_of(command) == "COMMAND" and cells("COMMAND") <= 5
+    # 37 px plus the two-pixel lead below: 39 of the field's 40
+    good = text_of(command) == "Command" and cells("Command") <= 5
     ok &= good
-    print("  %s COMMAND fits the five-cell battle label field" % ("ok  " if good else "FAIL"))
+    print("  %s Command fits the five-cell battle label field" % ("ok  " if good else "FAIL"))
     compose_head = rom[sym("VWFMenu_DrawString_Compose"):sym("VWFMenu_DrawString_Next")]
     command_cmp = bytes.fromhex("B1FC") + (sym("loc_27E6E8") + 1).to_bytes(4, "big")
     good = command_cmp in compose_head and bytes.fromhex("7602") in compose_head
     ok &= good
-    print("  %s COMMAND receives its two-pixel centering lead" % ("ok  " if good else "FAIL"))
+    print("  %s Command receives its two-pixel centering lead" % ("ok  " if good else "FAIL"))
 
     for label, end in (("loc_43B18", "loc_43D0C"),
                        ("loc_43D20", "loc_43F14"),
