@@ -7,7 +7,7 @@ Updated: 2026-12-06
 Every label the menu VWF composes is now mixed case: the field menu
 (`Item`, `Tech`, `Skill`, `Equip`, `Status`, `Talk`/`Mumble`, `Macro`),
 every frame caption (`Who?`, `Whose?`, `To?`, `Can Equip`, `Order`,
-`Combat`/`Field`, `Sys`, `Buttons`), the choices (`Use`/`Look`/`Discard`,
+`Combat`/`Field`, `System`, `Buttons`), the choices (`Use`/`Look`/`Discard`,
 `Discard`/`Return`/`Use`, `Yes`/`No`, `Status`/`Order`), the SYS menu
 (`Save`, `Message`, `Battle Speed`, `Buttons`, `Fast`/`Slow`,
 `Camp`/`Cancel`/`Speak`), the title menu (`Continue`, `Start`,
@@ -22,8 +22,12 @@ Left in capitals on purpose: the status tags (`DYING`, `PARA`/`POIS`,
 the macro prompts (`A-MACRO will be set.`), the `UP!`/`DOWN!` battle
 messages, and the debug, map-overlay and sound-test screens.
 
-Every replacement keeps its byte length, so no address moves: against
-v1.06 the ROM differs only in the letters and the header checksum.  Strings
+Every replacement but one keeps its byte length.  The SYS menu's caption
+is spelled out as `System` (30 px, four cells from column 4 of the 11-wide
+frame, well inside it); that string is four bytes longer, so the data from
+`loc_2AA4B6` to `SoundTestData` - save prompts, the speed and button rows,
+the item-use notices, both description tables, the sound test - moves up by
+4, as the v1.04 shop fix moved the same block by 2.  No code moved.  Strings
 in chrome-table ranges are wrapped in `if vwf_menu_chrome=1` with the
 capitals kept in the `else`; the battle flow range composes in both
 builds, so those lines changed outright, and they (with the checksum) are
@@ -32,7 +36,7 @@ Measured with the composer, no label got wider in pixels or in cells
 (`Command` 37 px against 38, still given its 2-px lead), and the speed
 selector and button rows keep every stock pad column.  `checkbuild.py` and
 all 14 tests pass; `test_paths` now expects `Command`.  SHA-256
-`8064284AAAEF8EDDC58316FE742BB2361BB63FF8764EB7FFDFC18DF05CC6E5A5`.
+`0803259DCD28B40DBDDB62BFFF04210E2EAAA63BCD8E16156FB0AB7CA355AD96`.
 Not yet seen in play.
 
 ## Nested-status restore and final chrome corrections (2026-09-15)

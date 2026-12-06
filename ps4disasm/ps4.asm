@@ -335476,7 +335476,7 @@ SystemTileData:
 
 SYSTileData:
 	if vwf_menu_chrome=1
-	dc.b	"Sys"
+	dc.b	"System"		; 30 px, 4 cells from column 4 of the 11-wide frame
 	else
 	dc.b	"SYS"
 	endif
