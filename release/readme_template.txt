@@ -275,7 +275,10 @@ supply your own copy of the game.
   10. CHANGELOG
 --------------------------------------------------------------------------------
 
-  v@VERSION@  -  @DATE@  -  Corrected the dialogue about who lent the
+  v@VERSION@  -  @DATE@  -  Menu labels and window captions are now in
+                           title case, and the system menu's caption
+                           reads "System".
+  v1.06  -  15.11.2026  -  Corrected the dialogue about who lent the
                            Eclipse Torch to the party.
   v1.05  -  15.10.2026  -  Fixed missing text when picking up an item
                            in battle with a full pack. The battle item

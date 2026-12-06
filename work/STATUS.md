@@ -3840,3 +3840,15 @@ dialogue addresses, and the updated checksum.
 SHA-256 `B3D40DEC3294E0881AFD27506AFB5FEF340F4F9DFB094AFDB55701B2967DA7BA`,
 CRC32 `7E8A18B5`. The BPS in `release/PS4_Retranslation_v1.06.zip` applies
 to the stock US ROM and reproduces the build byte for byte.
+
+## 2026-12-06: v1.07 packaged
+
+Menu labels and window captions in Title Case, and the SYS caption spelled
+out as `System` (see the 2026-12-06 entry at the top). Rebuilt from this
+tree immediately before packaging; `checkbuild.py` passes on the fresh
+listing, with the dialogue block still under `$21A000`.
+
+SHA-256 `0803259DCD28B40DBDDB62BFFF04210E2EAAA63BCD8E16156FB0AB7CA355AD96`,
+CRC32 `485CCA4C`, MD checksum `DE4A`. The BPS in
+`release/PS4_Retranslation_v1.07.zip` (235,750 bytes, Flips) applies to the
+stock US ROM and reproduces the build byte for byte.
